@@ -1,0 +1,24 @@
+#:schema https://www.schemastore.org/prek.json
+
+default_install_hook_types = ["pre-commit"]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "astro-check",
+    name = "Astro check",
+    language = "system",
+    entry = "bun run check",
+    stages = ["pre-commit"],
+    pass_filenames = false,
+  },
+  {
+    id = "biome-check",
+    name = "Biome check",
+    language = "system",
+    entry = "bun run biome:check",
+    stages = ["pre-commit"],
+    pass_filenames = false,
+  },
+]

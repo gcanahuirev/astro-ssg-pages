@@ -1,9 +1,5 @@
 set shell := ["bash", "-cu"]
-
-# List all available commands
-[group('.')]
-help:
-    @just --list
+set default-list 
 
 # Setup project
 [group('.')]

@@ -16,6 +16,7 @@
     "ci": "bun biome:check && bun run check && bun run build"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5"

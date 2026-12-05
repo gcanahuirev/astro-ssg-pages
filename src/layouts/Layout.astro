@@ -1,16 +1,27 @@
 ---
 import "@/styles/global.css";
+import Seo from "@/components/Seo.astro";
+import { LANG } from "@/config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANG}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <Seo title={title} description={description} image={image} noindex={noindex} />
   </head>
   <body>
     <slot />

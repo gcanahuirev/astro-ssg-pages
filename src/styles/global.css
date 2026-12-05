@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+/*
+ * Color palette. Brand is an indigo/violet scale; neutrals share the same hue
+ * with very low chroma so surfaces feel cohesive. Dark mode follows the OS setting.
+ */
+@theme {
+  --color-brand-50: oklch(0.97 0.014 275);
+  --color-brand-100: oklch(0.94 0.03 275);
+  --color-brand-200: oklch(0.88 0.06 275);
+  --color-brand-300: oklch(0.8 0.1 275);
+  --color-brand-400: oklch(0.7 0.16 275);
+  --color-brand-500: oklch(0.6 0.21 275);
+  --color-brand-600: oklch(0.54 0.23 275);
+  --color-brand-700: oklch(0.47 0.21 275);
+  --color-brand-800: oklch(0.4 0.17 275);
+  --color-brand-900: oklch(0.33 0.12 275);
+  --color-brand-950: oklch(0.25 0.09 275);
+}
+
+/* Semantic tokens: use these in components (bg-background, text-muted, ...). */
+:root {
+  color-scheme: light dark;
+  --background: oklch(1 0 0);
+  --surface: oklch(0.98 0.004 275);
+  --foreground: oklch(0.21 0.01 275);
+  --muted: oklch(0.45 0.02 275);
+  --border: oklch(0.92 0.005 275);
+  --accent: var(--color-brand-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.16 0.015 275);
+    --surface: oklch(0.2 0.02 275);
+    --foreground: oklch(0.97 0.005 275);
+    --muted: oklch(0.72 0.02 275);
+    --border: oklch(0.28 0.02 275);
+    --accent: var(--color-brand-400);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}

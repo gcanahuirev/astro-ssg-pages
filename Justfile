@@ -1,5 +1,5 @@
 set shell := ["bash", "-cu"]
-set default-list 
+set default-list
 
 # Setup project
 [group('.')]

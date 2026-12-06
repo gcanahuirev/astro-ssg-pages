@@ -22,3 +22,16 @@ hooks = [
     pass_filenames = false,
   },
 ]
+
+# File hygiene. Built into prek, so nothing to install. Secret scanning and commit
+# message checks live in the global prek config, not here.
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace", name = "Trailing whitespace", args = ["--markdown-linebreak-ext=md"] },
+  { id = "end-of-file-fixer", name = "End of file" },
+  { id = "mixed-line-ending", name = "Line endings" },
+  { id = "check-merge-conflict", name = "Merge conflicts" },
+  { id = "check-added-large-files", name = "Large files" },
+  { id = "check-yaml", name = "YAML syntax" },
+]

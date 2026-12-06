@@ -6,17 +6,17 @@ interface Props {
   title?: string;
   /** Page description. Falls back to the site description. */
   description?: string;
-  /** Social preview image, as a path or an absolute URL. */
+  /** Social preview image, as a path or an absolute URL. Falls back to the site default. */
   image?: string;
   /** Ask search engines not to index the page (e.g. 404). */
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, image, noindex = false } = Astro.props;
+const { title, description = SITE.description, image = SITE.ogImage, noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const imageUrl = image ? new URL(image, SITE.url).href : undefined;
+const imageUrl = new URL(image, SITE.url).href;
 ---
 
 <title>{fullTitle}</title>
@@ -33,9 +33,10 @@ const imageUrl = image ? new URL(image, SITE.url).href : undefined;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={SITE.locale} />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={fullTitle} />
 
-<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<meta name="twitter:image" content={imageUrl} />

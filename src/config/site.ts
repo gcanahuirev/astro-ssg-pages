@@ -16,6 +16,8 @@ export const SITE = {
   url: "https://astro-ssg-pages.pages.dev",
   /** Language of the site: `en_US` or `es_PE`. */
   locale: "en_US" as Locale,
+  /** Default social preview image (1200x630 PNG in `public/`), used when a page does not set its own. */
+  ogImage: "/og-default.png",
   /**
    * Browser UI color (address bar on mobile).
    * Keep in sync with `--background` in `src/styles/global.css`.

@@ -7,8 +7,8 @@ Conventions for this repository and for any static site created from it. The REA
 | Tool | Role | Notes |
 | :-- | :-- | :-- |
 | Astro 7 | Static site generator | Static output only. No SSR adapter, no server endpoints except build-time ones such as `robots.txt.ts`. |
-| TypeScript | Language | Extends `astro/tsconfigs/strict`. Alias `@/*` maps to `src/*`. |
-| Bun | Package manager and script runner | `engines.bun >=1.4`. Lockfile is committed. Do not use npm, pnpm or yarn. |
+| TypeScript | Language | Major version 6 (Dependabot ignores major updates). Extends `astro/tsconfigs/strict`. Alias `@/*` maps to `src/*`. |
+| Bun | Package manager and script runner | `engines.bun >=1.4`; CI runs `1.4.x`. Lockfile is committed. Do not use npm, pnpm or yarn. |
 | Tailwind CSS 4 | Styling | CSS-first config in `src/styles/global.css`, loaded through `@tailwindcss/vite`. No `tailwind.config`. |
 | Cloudflare Pages | Hosting | Connected to GitHub; Cloudflare builds and deploys. Wrangler is only used for local preview and manual deploys. |
 | Biome | Lint and format | Covers `*.ts`, `*.tsx`, `*.json` and `wrangler.jsonc` only. |

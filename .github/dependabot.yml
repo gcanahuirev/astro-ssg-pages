@@ -6,6 +6,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci(deps)"
     groups:
@@ -18,9 +20,13 @@ updates:
       interval: weekly
     # Wait a few days after a release before proposing it. Security updates ignore this.
     cooldown:
-      default-days: 3
+      default-days: 7
     commit-message:
       prefix: "chore(deps)"
+    # Stay on TypeScript 6. Remove this entry to start receiving major updates again.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       # Minor and patch updates arrive as one PR; majors stay separate for manual review.
       minor-and-patch:

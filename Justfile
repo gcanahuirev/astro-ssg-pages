@@ -50,3 +50,13 @@ preview:
 [group('cloudflare')]
 deploy:
     bun run cf:deploy
+
+# Install git hooks (optional, needs prek)
+[group('hooks')]
+hooks-install:
+    prek install
+
+# Run all git hooks on every file (optional, needs prek)
+[group('hooks')]
+hooks-run:
+    prek run --all-files

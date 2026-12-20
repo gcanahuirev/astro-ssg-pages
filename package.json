@@ -16,15 +16,15 @@
     "ci": "bun biome:check && bun run check && bun run build"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "typescript": "^6.0.3",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.173.1"
   }
 }
